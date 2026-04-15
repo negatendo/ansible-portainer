@@ -187,7 +187,9 @@ class PortainerClient:
             url = f"{url}?{urlencode(params_converted)}"
 
         _data = None
-        if body_format == BodyFormat.JSON:
+        if method in (RequestMethod.GET, RequestMethod.DELETE):
+            data = None
+        if data and body_format == BodyFormat.JSON:
             _data = json.dumps(data)
         elif body_format == BodyFormat.FORM_DATA:
             _data, content_type = encode_multipart_formdata(data)
